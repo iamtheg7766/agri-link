@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Link Farm Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing / Login Page -->
+    <div id="landingPage" class="landing-page">
+        <div class="landing-inner">
+            <div class="landing-hero">
+                <div class="landing-badge">Agri Link</div>
+                <h1>Smart Farm Management,<br>Just a Login Away.</h1>
+                <p>Monitor crops, costs, and revenue in one beautiful dashboard. Designed for modern farmers who want clear insights and simple control.</p>
+                <ul class="landing-highlights">
+                    <li>🌾 Track crops, acres, and yield</li>
+                    <li>💰 See cost, revenue, and net profit</li>
+                    <li>📍 Manage locations and seasons</li>
+                </ul>
+            </div>
+            <div class="landing-auth">
+                <div class="landing-card">
+                    <h2>Sign in to Agri Link</h2>
+                    <p class="landing-subtitle">Enter your details to access your farm dashboard.</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginName">Your Name</label>
+                            <input type="text" id="loginName" placeholder="e.g., John Farmer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginFarm">Farm / Organization</label>
+                            <input type="text" id="loginFarm" placeholder="e.g., Green Valley Farms">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginEmail">Email (optional)</label>
+                            <input type="email" id="loginEmail" placeholder="you@example.com">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Enter Dashboard</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌾 Agri Link Farm Management System</h1>
+                <div class="header-right">
+                    <div class="time-display" id="timeDisplay"></div>
+                    <div class="user-pill" id="userPill">
+                        <span class="user-avatar">👤</span>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay">Farmer</span>
+                            <span class="user-farm" id="userFarmDisplay"></span>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-logout" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h3>Total Revenue</h3>
+                    <p class="stat-value" id="totalRevenue">$0.00</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🌱</div>
+                <div class="stat-info">
+                    <h3>Active Crops</h3>
+                    <p class="stat-value" id="activeCrops">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>Total Acres</h3>
+                    <p class="stat-value" id="totalAcres">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <h3>Days Since Start</h3>
+                    <p class="stat-value" id="daysSinceStart">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-info">
+                    <h3>Locations</h3>
+                    <p class="stat-value" id="totalLocations">0</p>
+                </div>
+            </div>
+            <div class="stat-card stat-card-cost">
+                <div class="stat-icon">💸</div>
+                <div class="stat-info">
+                    <h3>Total Cost</h3>
+                    <p class="stat-value" id="totalCost">$0.00</p>
+                </div>
+            </div>
+            <div class="stat-card stat-card-profit">
+                <div class="stat-icon">📈</div>
+                <div class="stat-info">
+                    <h3>Net Profit</h3>
+                    <p class="stat-value" id="netProfit">$0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Crops Section -->
+            <section class="crops-section">
+                <div class="section-header">
+                    <h2>🌾 Crop Management</h2>
+                    <button class="btn btn-primary" id="addCropBtn">+ Add Crop</button>
+                </div>
+                <div class="crops-controls">
+                    <div class="search-box-wrapper">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" placeholder="Search crops by name, type, or location..." class="search-input">
+                            <button class="clear-search" id="clearSearch" style="display: none;">✕</button>
+                        </div>
+                        <div class="results-count" id="resultsCount"></div>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="locationFilter" class="filter-select">
+                            <option value="all">📍 All Locations</option>
+                        </select>
+                        <select id="typeFilter" class="filter-select">
+                            <option value="all">🌾 All Types</option>
+                            <option value="Vegetable">🥬 Vegetable</option>
+                            <option value="Fruit">🍎 Fruit</option>
+                            <option value="Grain">🌾 Grain</option>
+                            <option value="Legume">🫘 Legume</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                        <select id="sortSelect" class="filter-select">
+                            <option value="name">Sort: Name A-Z</option>
+                            <option value="revenue">Sort: Revenue High-Low</option>
+                            <option value="harvest">Sort: Harvest Date</option>
+                            <option value="acres">Sort: Acres</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="crops-grid" id="cropsGrid">
+                    <!-- Crops will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Cost & Revenue Chart Section -->
+            <section class="revenue-section">
+                <div class="section-header">
+                    <h2>📊 Cost & Revenue by Crop</h2>
+                    <select id="revenueFilter" class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="month">This Month</option>
+                        <option value="week">This Week</option>
+                    </select>
+                </div>
+                <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-color legend-cost"></span> Cost</span>
+                    <span class="legend-item"><span class="legend-color legend-revenue"></span> Revenue</span>
+                    <span class="legend-item"><span class="legend-color legend-profit"></span> Net Profit</span>
+                </div>
+                <div class="chart-container chart-container-tall">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="revenue-breakdown">
+                    <h3>Cost vs Revenue Breakdown</h3>
+                    <div id="revenueBreakdown"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+
+        <!-- Add/Edit Crop Modal -->
+        <div class="modal" id="cropModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <h2 id="modalTitle">Add New Crop</h2>
+                <form id="cropForm">
+                    <div class="form-group">
+                        <label for="cropName">Crop Name</label>
+                        <input type="text" id="cropName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropType">Crop Type</label>
+                        <select id="cropType" required>
+                            <option value="">Select Type</option>
+                            <option value="Vegetable">Vegetable</option>
+                            <option value="Fruit">Fruit</option>
+                            <option value="Grain">Grain</option>
+                            <option value="Legume">Legume</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropLocation">Location</label>
+                        <input type="text" id="cropLocation" placeholder="e.g., Field A, North Farm, Section 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropAcres">Acres</label>
+                        <input type="number" id="cropAcres" step="0.1" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropPrice">Price per Unit ($)</label>
+                        <input type="number" id="cropPrice" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropYield">Expected Yield (units)</label>
+                        <input type="number" id="cropYield" step="1" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropCost">Total Cost ($)</label>
+                        <input type="number" id="cropCost" step="0.01" min="0" value="0" placeholder="Seeds, labor, equipment, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="plantingDate">Planting Date</label>
+                        <input type="date" id="plantingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="harvestDate">Expected Harvest Date</label>
+                        <input type="date" id="harvestDate" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Crop</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Stats Tooltip -->
+        <div class="quick-stats" id="quickStats"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
